@@ -1,2 +1,247 @@
+
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap");
+
 @import "tailwindcss";
 
+/* =========================================
+   PATHFORGE DESIGN SYSTEM
+========================================= */
+
+@theme {
+  --color-background: #09090b;
+  --color-surface: #111113;
+  --color-surface-hover: #18181b;
+
+  --color-primary: #a78bfa;
+  --color-primary-hover: #8b5cf6;
+  --color-accent: #38bdf8;
+
+  --color-border: #27272a;
+  --color-muted: #a1a1aa;
+  --color-foreground: #fafafa;
+
+  --color-success: #22c55e;
+  --color-warning: #f59e0b;
+  --color-danger: #ef4444;
+
+  --font-sans: "DM Sans", sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+}
+
+:root {
+  font-family: "DM Sans", sans-serif;
+  color: #fafafa;
+  background-color: #09090b;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+a {
+  text-decoration: none;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: "Space Grotesk", sans-serif;
+}
+
+::selection {
+  background: #a78bfa;
+  color: #09090b;
+}
+
+/* Keyboard accessibility */
+
+:focus-visible {
+  outline: 2px solid #a78bfa;
+  outline-offset: 4px;
+}
+
+/* Scrollbar */
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #09090b;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #3f3f46;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #71717a;
+}
+
+/* Background grid */
+
+.grid-background {
+  background-image:
+    linear-gradient(
+      rgba(255, 255, 255, 0.035) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.035) 1px,
+      transparent 1px
+    );
+
+  background-size: 48px 48px;
+}
+
+/* Gradient typography */
+
+.gradient-text {
+  background: linear-gradient(
+    120deg,
+    #c4b5fd,
+    #a78bfa,
+    #38bdf8
+  );
+
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+/* Glass surfaces */
+
+.glass-panel {
+  background: rgba(17, 17, 19, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(18px);
+}
+
+/* Noise-free ambient lighting */
+
+.ambient-glow {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(139, 92, 246, 0.15),
+    transparent 70%
+  );
+}
+
+/* Animation accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+
+.tech-marquee {
+  animation: marquee-scroll 35s linear infinite;
+}
+
+.tech-marquee:hover {
+  animation-play-state: paused;
+}
+
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tech-marquee {
+    animation: none;
+  }
+}
+
+/* React Flow workspace */
+
+.react-flow__controls {
+  overflow: hidden;
+  border: 1px solid #27272a;
+  border-radius: 10px;
+  box-shadow: none;
+}
+
+.react-flow__controls-button {
+  background: #18181b !important;
+  color: #a1a1aa !important;
+  border-bottom: 1px solid #27272a !important;
+}
+
+.react-flow__controls-button:hover {
+  background: #27272a !important;
+  color: #c4b5fd !important;
+}
+
+.react-flow__controls-button svg {
+  fill: currentColor !important;
+}
+
+.react-flow__node {
+  cursor: pointer;
+}
+
+.react-flow__node:focus-visible {
+  outline: 2px solid #a78bfa;
+  outline-offset: 4px;
+}
+
+.react-flow__attribution {
+  background: #141416 !important;
+  color: #71717a !important;
+}
+
+.react-flow__attribution a {
+  color: #a1a1aa !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .react-flow__edge.animated path {
+    animation: none !important;
+  }
+}

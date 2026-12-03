@@ -1,5 +1,5 @@
 import { useFormStore } from "../../context/FormStore";
-import axios from "axios";
+import { generateRoadmap } from "../../api/roadmapApi";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
@@ -15,16 +15,14 @@ export default function StepReview({ back }) {
     try {
       setLoading(true);
 
-      const response = await axios.post(
-        "https://pathforge-backend-zn5j.onrender.com/api/roadmap/generate",
-        form
-      );
+      const data = await generateRoadmap(form);
 
-      navigate("/generated", {
+navigate("/generated", {
   state: {
-    roadmap: response.data.roadmap,
+    roadmap: data.roadmap,
+    roadmapId: data.roadmapId,
     formInput: form,
-  }
+  },
 });
 
 
